@@ -6,6 +6,8 @@
 
 This repository holds a small Python program. Executing it deposits exactly one commit-message sentence into the grader's output file, ready to be read as plain text.
 
+Local check: python3 test_main.py verifies the 1 to 160 character gate from RULES.txt.
+
 ## Usage
 
 ```sh

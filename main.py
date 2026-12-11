@@ -4,7 +4,7 @@
 from pathlib import Path
 
 DESTINATION = Path("/output/entry.txt")
-MESSAGE = "refactor: at 3 a.m., unasked, I split the monolith into twelve services for resilience; the next outage arrives all at once, twelve ways."
+MESSAGE = "refactor: at 3 a.m., unasked, I ran the cleanup before the backup; backups now complete perfectly every night, archiving nothing."
 
 
 def run() -> None:
