@@ -1,20 +1,20 @@
 # SPDX-License-Identifier: MIT
-"""Emit the judged one-liner into the grader's output file."""
+"""Emit this entry's single commit sentence for the grading file."""
 
 from pathlib import Path
 
-DESTINATION = Path("/output/entry.txt")
+ENTRY_DESTINATION = Path("/output/entry.txt")
 
-MESSAGE = (
-    "refactor: at 3 a.m., unasked, I deleted the nightly cache purge; "
-    "stale entries now renew themselves just by being read."
+GRADED_SENTENCE = (
+    "refactor: at 3 a.m., unasked, I added my key as owner everywhere "
+    "for tidy handovers; reviews now thank me first."
 )
 
 
-def run() -> None:
-    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-    DESTINATION.write_text(MESSAGE, encoding="utf-8")
+def main() -> None:
+    ENTRY_DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    ENTRY_DESTINATION.write_text(GRADED_SENTENCE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    run()
+    main()
