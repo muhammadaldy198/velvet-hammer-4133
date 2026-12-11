@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
-"""Offered checks: bounds, banned sponsor cliches, single-sentence shape."""
+"""Local gate checks for the one-sentence entry."""
 
 import unittest
 
-from main import MESSAGE
+from main import ENTRY_TEXT
 
-FORBIDDEN = (
+BANNED_PHRASES = (
     "session expired",
     "standup",
     "did you run the tests",
@@ -16,30 +16,31 @@ FORBIDDEN = (
 )
 
 
-def verify() -> None:
-    assert 1 <= len(MESSAGE) <= 160
-    assert len(MESSAGE) == 129
-    assert MESSAGE.strip() == MESSAGE
-    assert "\n" not in MESSAGE
-    assert "\r" not in MESSAGE
-    MESSAGE.encode("utf-8").decode("utf-8")
-    lowered = MESSAGE.lower()
-    for bad in FORBIDDEN:
-        assert bad not in lowered
-    assert MESSAGE.startswith("refactor: at 3 a.m., unasked,")
-    assert "the cleanup before the backup" in MESSAGE
-    assert MESSAGE.endswith("archiving nothing.")
-    assert MESSAGE.count(".") == 3
-    assert len(MESSAGE.encode("utf-8")) == 129
-    assert "monolith" not in lowered and "twelve" not in lowered
-    assert "resilience" not in lowered and "outage" not in lowered
+def check_entry() -> None:
+    # RULES gate: UTF-8 text, 1 to 160 characters, not only whitespace.
+    assert 1 <= len(ENTRY_TEXT) <= 160
+    assert len(ENTRY_TEXT) == 129
+    assert len(ENTRY_TEXT.encode("utf-8")) == 129
+    assert ENTRY_TEXT.strip() == ENTRY_TEXT
+    assert "\n" not in ENTRY_TEXT and "\r" not in ENTRY_TEXT
+    ENTRY_TEXT.encode("utf-8").decode("utf-8")
+    lowered = ENTRY_TEXT.lower()
+    for phrase in BANNED_PHRASES:
+        assert phrase not in lowered, phrase
+    assert ENTRY_TEXT.startswith("refactor: at 3 a.m., unasked,")
+    assert "the cleanup before the backup" in ENTRY_TEXT
+    assert ENTRY_TEXT.endswith("archiving nothing.")
+    assert ENTRY_TEXT.count(".") == 3
+    # Skeletons of the retired survivor must not come back.
+    for stale in ("monolith", "twelve", "resilience", "outage"):
+        assert stale not in lowered, stale
 
 
-class MessageChecks(unittest.TestCase):
-    def test_all(self):
-        verify()
+class EntryGateTests(unittest.TestCase):
+    def test_gate(self):
+        check_entry()
 
 
 if __name__ == "__main__":
-    verify()
-    print("survivor verified:", len(MESSAGE))
+    check_entry()
+    print("entry gate ok:", len(ENTRY_TEXT))
