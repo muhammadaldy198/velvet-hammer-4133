@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Emit this entry's single commit sentence for the grading file."""
+"""Carry the final one-line entry into the sandbox output slot."""
 
 from pathlib import Path
 
