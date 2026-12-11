@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-kiencx-the-3-a-m-refactor-commit-message-in-one-line-4133ac15/muhammadaldy198/velvet-hammer-4133/rank.svg)](https://make.fun/bounty/u-kiencx-the-3-a-m-refactor-commit-message-in-one-line-4133ac15/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-3-a-m-refactor-commit-message-in-one-line-4133ac15)
 [![reward](https://make.fun/badge/u-kiencx-the-3-a-m-refactor-commit-message-in-one-line-4133ac15/muhammadaldy198/velvet-hammer-4133/reward.svg)](https://make.fun/bounty/u-kiencx-the-3-a-m-refactor-commit-message-in-one-line-4133ac15?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-3-a-m-refactor-commit-message-in-one-line-4133ac15)
 
-This repository holds a tiny Python program. Running it writes exactly one commit-message sentence to the file the grader reads, ready to be read as plain text.
+This repository holds a tiny Python program. Running it deposits exactly one commit-message sentence into the file the grader reads, ready to be read as plain text.
 
 ## Usage
 

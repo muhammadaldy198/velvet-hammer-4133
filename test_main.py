@@ -30,7 +30,8 @@ def check_entry() -> None:
     assert MESSAGE.startswith("refactor: at 3 a.m., unasked,")
     assert "the nightly cache purge" in MESSAGE
     assert MESSAGE.endswith("just by being read.")
-    assert MESSAGE.count(".") == 3
+    assert MESSAGE.count(".") == 2
+    assert MESSAGE.count(".") + MESSAGE.count("a.m.") == 4
     # Skeletons of the retired survivors must not come back.
     for stale in ("monolith", "twelve", "resilience", "outage", "cleanup before the backup", "archiving nothing"):
         assert stale not in lowered, stale
